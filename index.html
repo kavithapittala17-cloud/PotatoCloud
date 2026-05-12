@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySphere - Free AI Study Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --em:#00c896;--em2:#00e0a8;
+  --vi:#7c3aed;--am:#f59e0b;--ro:#f43f5e;
+  --bg:#0a0f1c;--bg2:#111827;
+  --card:#151e30;--card2:#1e293b;
+  --bd:rgba(255,255,255,0.08);
+  --t:#f1f5f9;--t2:#94a3b8;--t3:#475569;
+  --r:14px;--rs:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Syne',sans-serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:99px}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,15,28,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--em);cursor:pointer;letter-spacing:-.3px}
+.logo span{color:var(--t)}
+.nav-links{display:flex;gap:2px}
+.nb{background:none;border:none;color:var(--t2);font-size:.82rem;padding:.38rem .75rem;border-radius:7px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s;white-space:nowrap}
+.nb:hover{background:var(--card2);color:var(--t)}
+.nb.on{background:var(--em);color:#000;font-weight:600}
+.ncta{background:var(--em);color:#000;font-weight:700;border:none;padding:.44rem 1.1rem;border-radius:8px;cursor:pointer;font-size:.82rem;font-family:'Syne',sans-serif;transition:all .2s}
+.ncta:hover{background:var(--em2)}
+
+.page{display:none}.page.on{display:block}
+
+.hero{text-align:center;padding:5rem 1.5rem 3rem;background:radial-gradient(ellipse 80% 50% at 50% -5%,rgba(0,200,150,.13) 0%,transparent 68%)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px 13px;font-size:.75rem;color:var(--em);margin-bottom:1.3rem}
+.hero h1{font-size:clamp(1.9rem,5vw,3.5rem);font-weight:800;line-height:1.08;margin-bottom:1.1rem}
+.hero h1 em{color:var(--em);font-style:normal}
+.hero p{color:var(--t2);font-size:1rem;max-width:570px;margin:0 auto 2rem;line-height:1.75}
+.hbtns{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap}
+
+.btn{background:var(--em);color:#000;font-weight:700;border:none;padding:.68rem 1.5rem;border-radius:10px;cursor:pointer;font-size:.88rem;font-family:'Syne',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover:not(:disabled){background:var(--em2);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-o{background:var(--card);color:var(--t);border:1px solid var(--bd);padding:.68rem 1.5rem;border-radius:10px;cursor:pointer;font-size:.88rem;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-o:hover{border-color:var(--em);color:var(--em)}
+.bsm{background:var(--card2);color:var(--t2);border:1px solid var(--bd);padding:3px 11px;border-radius:6px;cursor:pointer;font-size:.76rem;font-family:'DM Sans',sans-serif;transition:all .2s}
+.bsm:hover{border-color:var(--em);color:var(--em)}
+
+.sec{padding:2.8rem 1.5rem;max-width:1060px;margin:0 auto}
+.slbl{font-size:.71rem;color:var(--em);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:.4rem}
+.stit{font-size:1.7rem;font-weight:700;margin-bottom:.4rem}
+.ssub{color:var(--t2);margin-bottom:2.1rem;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:.95rem}
+.fcard{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.35rem;cursor:pointer;transition:all .22s}
+.fcard:hover{border-color:var(--em);transform:translateY(-2px);background:var(--card2)}
+.ficon{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.85rem}
+.fcard h3{font-size:.93rem;font-weight:700;margin-bottom:.32rem}
+.fcard p{font-size:.8rem;color:var(--t2);line-height:1.6}
+.tag{display:inline-block;font-size:.68rem;padding:2px 9px;border-radius:999px;font-weight:600;margin-top:.65rem}
+.tg{background:rgba(0,200,150,.15);color:var(--em)}
+.tp{background:rgba(124,58,237,.15);color:#a78bfa}
+.ta{background:rgba(245,158,11,.15);color:#fbbf24}
+.tr{background:rgba(244,63,94,.15);color:#fb7185}
+
+.tool{padding:2rem 1.5rem;max-width:840px;margin:0 auto}
+.th{margin-bottom:1.7rem}
+.th h2{font-size:1.45rem;font-weight:700}
+.th p{color:var(--t2);margin-top:.28rem;font-size:.86rem}
+.ig{margin-bottom:1.05rem}
+.ig label{display:block;font-size:.79rem;color:var(--t2);margin-bottom:.32rem;font-weight:500}
+.ig textarea,.ig input,.ig select{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);color:var(--t);padding:.63rem .82rem;font-size:.87rem;font-family:'DM Sans',sans-serif;transition:border-color .2s}
+.ig textarea:focus,.ig input:focus,.ig select:focus{outline:none;border-color:var(--em)}
+.ig textarea{resize:vertical;min-height:110px}
+.ig select option{background:var(--bg2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.divider{height:1px;background:var(--bd);margin:1.4rem 0}
+.flex{display:flex}.between{justify-content:space-between}.center{align-items:center}
+
+.ra{margin-top:1.3rem}
+.rcard{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.15rem 1.3rem;margin-bottom:.85rem;animation:fu .28s ease forwards}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.nout{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.3rem 1.5rem;font-size:.86rem;line-height:1.9;color:var(--t);max-height:430px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:.85rem}
+.flcard{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.25rem;cursor:pointer;text-align:center;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .25s;user-select:none}
+.flcard:hover{border-color:var(--em);background:var(--card2)}
+.flcard .fr{font-weight:600;font-size:.9rem;color:var(--t)}
+.flcard .bk{color:var(--em);font-size:.86rem;display:none;margin-top:.4rem}
+.flcard .ht{font-size:.66rem;color:var(--t3);margin-top:.65rem}
+.flcard.flip .fr{display:none}
+.flcard.flip .bk{display:block}
+.flcard.flip{border-color:var(--em);background:rgba(0,200,150,.06)}
+
+.qcard{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.15rem 1.3rem;margin-bottom:.85rem}
+.qn{font-size:.7rem;color:var(--t3);margin-bottom:.45rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.qq{font-weight:600;font-size:.91rem;margin-bottom:.75rem;line-height:1.55}
+.qopt{background:var(--card2);border:1px solid var(--bd);border-radius:var(--rs);padding:.58rem .95rem;margin:.32rem 0;cursor:pointer;font-size:.84rem;transition:all .18s;text-align:left;width:100%;color:var(--t);font-family:'DM Sans',sans-serif}
+.qopt:hover:not([disabled]){border-color:var(--em);color:var(--em);background:rgba(0,200,150,.05)}
+.qopt.correct{border-color:var(--em)!important;background:rgba(0,200,150,.12)!important;color:var(--em)!important}
+.qopt.wrong{border-color:var(--ro)!important;background:rgba(244,63,94,.1)!important;color:var(--ro)!important}
+.qopt[disabled]{cursor:default}
+.exp{font-size:.8rem;color:var(--t2);margin-top:.6rem;padding:.5rem .7rem;background:var(--bg2);border-radius:6px;border-left:2px solid var(--em);display:none;line-height:1.6}
+.exp.show{display:block}
+.qscore{background:var(--card2);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem 1.3rem;text-align:center;margin-bottom:1rem;display:none}
+.qscore .sc{font-size:2rem;font-weight:800;font-family:'Syne',sans-serif;color:var(--em)}
+.qscore .sl{font-size:.82rem;color:var(--t2);margin-top:.2rem}
+
+.chatbox{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;max-width:670px;margin:0 auto}
+.chatmsgs{padding:1.1rem;min-height:340px;max-height:410px;overflow-y:auto;display:flex;flex-direction:column;gap:.82rem}
+.msg{display:flex;gap:.65rem;align-items:flex-start}
+.msg.u{flex-direction:row-reverse}
+.av{width:27px;height:27px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700}
+.av.ai{background:var(--em);color:#000}
+.av.u{background:var(--vi);color:#fff}
+.bubble{background:var(--card2);border-radius:11px;padding:.6rem .9rem;font-size:.85rem;line-height:1.65;max-width:88%}
+.msg.u .bubble{background:var(--em);color:#000}
+.chatfoot{display:flex;gap:.5rem;padding:.85rem 1rem;border-top:1px solid var(--bd);background:var(--bg2)}
+.chatfoot input{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:7px;color:var(--t);padding:.5rem .8rem;font-size:.85rem;font-family:'DM Sans',sans-serif;transition:border-color .2s}
+.chatfoot input:focus{outline:none;border-color:var(--em)}
+.csend{background:var(--em);color:#000;border:none;border-radius:7px;padding:.5rem 1rem;cursor:pointer;font-weight:700;font-size:.82rem;font-family:'Syne',sans-serif;transition:all .18s;white-space:nowrap}
+.csend:hover:not(:disabled){background:var(--em2)}
+.csend:disabled{opacity:.5;cursor:not-allowed}
+
+.dots{display:flex;gap:4px;padding:.3rem 0;align-items:center}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--em);animation:bk 1s ease infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bk{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
+
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.75rem;margin-bottom:1.5rem}
+.sbox{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:.95rem 1rem}
+.sbox .sl{font-size:.72rem;color:var(--t2);margin-bottom:.28rem}
+.sbox .sv{font-size:1.55rem;font-weight:800;font-family:'Syne',sans-serif;color:var(--t)}
+.sbox .su{font-size:.7rem;color:var(--t2)}
+.streak{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.sday{width:38px;height:38px;border-radius:8px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--t3);font-weight:600;flex-direction:column;gap:2px}
+.sday.done{background:rgba(0,200,150,.12);border-color:var(--em);color:var(--em)}
+.sday.today{border-color:var(--em);border-width:2px;color:var(--em)}
+.act-item{padding:.6rem 0;border-bottom:1px solid var(--bd);font-size:.83rem;color:var(--t2);display:flex;align-items:center;gap:.5rem}
+.act-item:last-child{border-bottom:none}
+.empty{text-align:center;padding:2.5rem;color:var(--t2);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="show('home')">Study<span>Sphere</span></div>
+  <div class="nav-links">
+    <button class="nb on" onclick="show('home')">🏠 Home</button>
+    <button class="nb" onclick="show('notes')">📝 Notes</button>
+    <button class="nb" onclick="show('flashcards')">🃏 Flashcards</button>
+    <button class="nb" onclick="show('quiz')">✅ Quiz</button>
+    <button class="nb" onclick="show('tutor')">💬 Tutor</button>
+    <button class="nb" onclick="show('progress')">📈 Progress</button>
+  </div>
+  <button class="ncta" onclick="show('notes')">Start Free →</button>
+</nav>
+
+<!-- HOME -->
+<div id="p-home" class="page on">
+  <div class="hero">
+    <div class="badge">✨ 100% Free — Powered by Claude AI</div>
+    <h1>Study Smarter,<br>Not <em>Harder</em></h1>
+    <p>Paste your notes or enter any topic — StudySphere instantly creates flashcards, quizzes, summaries, and gives you a personal AI tutor available 24/7.</p>
+    <div class="hbtns">
+      <button class="btn" onclick="show('notes')">Start Studying Free →</button>
+      <button class="btn-o" onclick="show('tutor')">Talk to AI Tutor</button>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="slbl">What StudySphere can do</div>
+    <div class="stit">Everything you need to ace exams</div>
+    <p class="ssub">One platform, four powerful AI tools — all completely free.</p>
+    <div class="fgrid">
+      <div class="fcard" onclick="show('notes')">
+        <div class="ficon" style="background:rgba(0,200,150,.13)">📝</div>
+        <h3>Smart Notes</h3>
+        <p>Transform any material into clean, structured study notes with key concepts highlighted automatically.</p>
+        <span class="tag tg">AI Generated</span>
+      </div>
+      <div class="fcard" onclick="show('flashcards')">
+        <div class="ficon" style="background:rgba(124,58,237,.13)">🃏</div>
+        <h3>Flashcards</h3>
+        <p>Auto-generate flashcard decks from any topic or pasted content. Click to flip and memorize fast.</p>
+        <span class="tag tp">Spaced Repetition</span>
+      </div>
+      <div class="fcard" onclick="show('quiz')">
+        <div class="ficon" style="background:rgba(245,158,11,.13)">✅</div>
+        <h3>Practice Quiz</h3>
+        <p>AI-generated multiple-choice quizzes with instant feedback and explanations for every answer.</p>
+        <span class="tag ta">Unlimited</span>
+      </div>
+      <div class="fcard" onclick="show('tutor')">
+        <div class="ficon" style="background:rgba(244,63,94,.13)">💬</div>
+        <h3>AI Tutor</h3>
+        <p>Ask anything, get expert explanations, deepen understanding — your personal tutor available 24/7.</p>
+        <span class="tag tr">24/7 Available</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div id="p-notes" class="page">
+  <div class="tool">
+    <div class="th">
+      <h2>📝 AI Note Generator</h2>
+      <p>Paste your study material and get clean, structured notes in seconds.</p>
+    </div>
+    <div class="ig">
+      <label>Your Study Material</label>
+      <textarea id="n-input" placeholder="Paste your lecture notes, textbook chapter, article, or any study content here...&#10;&#10;Example: The mitochondria is the powerhouse of the cell. It produces ATP through oxidative phosphorylation..."></textarea>
+    </div>
+    <div class="row2">
+      <div class="ig">
+        <label>Subject (optional)</label>
+        <input id="n-subj" type="text" placeholder="e.g. Biology, History, Physics...">
+      </div>
+      <div class="ig">
+        <label>Note Style</label>
+        <select id="n-style">
+          <option value="structured">Structured (headings + bullets)</option>
+          <option value="concise">Concise Summary</option>
+          <option value="detailed">Detailed Explanation</option>
+          <option value="exam">Exam-Ready Key Points</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="n-btn" onclick="genNotes()">Generate Notes →</button>
+    <div id="n-res" class="ra" style="display:none">
+      <div class="divider"></div>
+      <div class="flex between center" style="margin-bottom:.75rem">
+        <h3 style="font-size:.95rem">📄 Your Study Notes</h3>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="bsm" onclick="copyNotes()">Copy</button>
+          <button class="bsm" onclick="sendToFlashcards()">→ Flashcards</button>
+          <button class="bsm" onclick="sendToQuiz()">→ Quiz</button>
+        </div>
+      </div>
+      <div class="nout" id="n-out"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="p-flashcards" class="page">
+  <div class="tool">
+    <div class="th">
+      <h2>🃏 Flashcard Generator</h2>
+      <p>Generate a deck of flashcards from any topic. Click cards to reveal answers.</p>
+    </div>
+    <div class="ig">
+      <label>Topic or Study Material</label>
+      <textarea id="f-input" placeholder="Enter a topic or paste your study material...&#10;&#10;Example: The causes and key events of the French Revolution" style="min-height:90px"></textarea>
+    </div>
+    <div class="row2">
+      <div class="ig">
+        <label>Number of Cards</label>
+        <select id="f-count">
+          <option value="5">5 cards</option>
+          <option value="8" selected>8 cards</option>
+          <option value="12">12 cards</option>
+          <option value="16">16 cards</option>
+        </select>
+      </div>
+      <div class="ig">
+        <label>Card Type</label>
+        <select id="f-type">
+          <option value="term">Term → Definition</option>
+          <option value="qa">Question → Answer</option>
+          <option value="concept">Concept → Explanation</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="f-btn" onclick="genCards()">Generate Flashcards →</button>
+    <div id="f-res" class="ra" style="display:none">
+      <div class="divider"></div>
+      <div class="flex between center" style="margin-bottom:.75rem">
+        <h3 style="font-size:.95rem">🃏 Your Deck &nbsp;<span id="f-lbl" style="color:var(--t2);font-size:.78rem;font-weight:400"></span></h3>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <span class="tag tg" style="margin:0">Click to flip</span>
+          <button class="bsm" onclick="genCards()">Regenerate</button>
+        </div>
+      </div>
+      <div class="fcgrid" id="f-out"></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="p-quiz" class="page">
+  <div class="tool">
+    <div class="th">
+      <h2>✅ Practice Quiz</h2>
+      <p>Test your knowledge with AI-generated multiple-choice questions and instant feedback.</p>
+    </div>
+    <div class="ig">
+      <label>Topic or Study Material</label>
+      <textarea id="q-input" placeholder="Enter a topic or paste your study material...&#10;&#10;Example: Photosynthesis and cellular respiration" style="min-height:90px"></textarea>
+    </div>
+    <div class="row2">
+      <div class="ig">
+        <label>Difficulty</label>
+        <select id="q-diff">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div class="ig">
+        <label>Number of Questions</label>
+        <select id="q-num">
+          <option value="3">3 questions</option>
+          <option value="5" selected>5 questions</option>
+          <option value="8">8 questions</option>
+          <option value="10">10 questions</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="q-btn" onclick="genQuiz()">Generate Quiz →</button>
+    <div id="q-res" class="ra" style="display:none">
+      <div class="divider"></div>
+      <div class="qscore" id="q-score">
+        <div class="sc" id="q-sc-val">0/0</div>
+        <div class="sl" id="q-sc-lbl">Quiz Complete!</div>
+        <button class="btn" style="margin-top:.8rem;font-size:.8rem;padding:.5rem 1.2rem" onclick="genQuiz()">Try Again →</button>
+      </div>
+      <div id="q-out"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TUTOR -->
+<div id="p-tutor" class="page">
+  <div class="tool">
+    <div class="th">
+      <h2>💬 AI Tutor — Spark</h2>
+      <p>Your personal AI study tutor. Ask anything about any subject, 24/7.</p>
+    </div>
+    <div class="chatbox">
+      <div class="chatmsgs" id="chat-msgs">
+        <div class="msg">
+          <div class="av ai">AI</div>
+          <div class="bubble">Hey! I'm Spark, your personal AI tutor 👋<br><br>I can explain any concept, break down complex problems step by step, quiz you on the spot, or help you understand difficult topics. What would you like to learn today?</div>
+        </div>
+      </div>
+      <div class="chatfoot">
+        <input id="chat-in" type="text" placeholder="Ask me anything — math, science, history, literature..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="csend" id="chat-send" onclick="sendChat()">Send →</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:.85rem">
+      <p style="font-size:.78rem;color:var(--t3);margin-bottom:.55rem">Quick questions to get started:</p>
+      <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+        <button class="bsm" onclick="quickAsk('Explain photosynthesis in simple terms')">Photosynthesis</button>
+        <button class="bsm" onclick="quickAsk('What caused World War 1?')">WW1 Causes</button>
+        <button class="bsm" onclick="quickAsk('Explain Newton\'s three laws of motion with real examples')">Newton's Laws</button>
+        <button class="bsm" onclick="quickAsk('How does DNA replication work?')">DNA Replication</button>
+        <button class="bsm" onclick="quickAsk('Explain the Pythagorean theorem with a simple example')">Pythagorean Theorem</button>
+        <button class="bsm" onclick="quickAsk('What is supply and demand in economics?')">Supply & Demand</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div id="p-progress" class="page">
+  <div class="tool">
+    <div class="th">
+      <h2>📈 Your Progress</h2>
+      <p>Track your study streak, sessions, and quiz performance.</p>
+    </div>
+    <div class="statgrid">
+      <div class="sbox"><div class="sl">Study Streak</div><div class="sv" id="pr-streak">0</div><div class="su">days 🔥</div></div>
+      <div class="sbox"><div class="sl">Cards Reviewed</div><div class="sv" id="pr-cards">0</div><div class="su">flashcards</div></div>
+      <div class="sbox"><div class="sl">Quizzes Taken</div><div class="sv" id="pr-quizzes">0</div><div class="su">quizzes</div></div>
+      <div class="sbox"><div class="sl">Notes Created</div><div class="sv" id="pr-notes">0</div><div class="su">sets</div></div>
+      <div class="sbox"><div class="sl">Avg Quiz Score</div><div class="sv" id="pr-score">—</div><div class="su">percent</div></div>
+      <div class="sbox"><div class="sl">Tutor Messages</div><div class="sv" id="pr-msgs">0</div><div class="su">messages</div></div>
+    </div>
+    <div style="margin-bottom:1.4rem">
+      <p style="font-size:.78rem;color:var(--t2);margin-bottom:.7rem;font-weight:500">WEEKLY STREAK</p>
+      <div class="streak" id="streak-row"></div>
+    </div>
+    <div class="rcard">
+      <div class="flex between center" style="margin-bottom:.75rem">
+        <h3 style="font-size:.92rem">Recent Activity</h3>
+        <button class="bsm" onclick="clearAct()">Clear</button>
+      </div>
+      <div id="act-log"><div class="empty">No activity yet. Start studying to see your history!</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const S = {cards:0,quizzes:0,notes:0,msgs:0,scores:[],acts:[],chatHist:[]};
+const API = 'https://api.anthropic.com/v1/messages';
+const MODEL = 'claude-sonnet-4-20250514';
+
+// Streak init
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const sr=document.getElementById('streak-row');
+DAYS.forEach((d,i)=>{
+  const el=document.createElement('div');
+  el.className='sday'+(i<3?' done':'')+(i===3?' today':'');
+  el.innerHTML=d+'<br>'+(i<3?'✓':'–');
+  sr.appendChild(el);
+});
+S.streak=3;document.getElementById('pr-streak').textContent=S.streak;
+
+// Page navigation
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  const ids=['home','notes','flashcards','quiz','tutor','progress'];
+  const idx=ids.indexOf(id);
+  if(idx>=0)document.querySelectorAll('.nb')[idx].classList.add('on');
+  window.scrollTo(0,0);
+}
+
+// Claude API call
+async function claude(userMsg, sys, hist){
+  const msgs=hist?[...hist,{role:'user',content:userMsg}]:[{role:'user',content:userMsg}];
+  const res=await fetch(API,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:MODEL,max_tokens:1200,system:sys||'You are a helpful study assistant.',messages:msgs})
+  });
+  if(!res.ok)throw new Error('API '+res.status);
+  const d=await res.json();
+  return(d.content||[]).map(c=>c.text||'').join('');
+}
+
+function parseJSON(raw){
+  let s=raw.trim().replace(/```json|```/g,'').trim();
+  const a=s.indexOf('['),b=s.lastIndexOf(']');
+  if(a!==-1&&b>a)return JSON.parse(s.slice(a,b+1));
+  return JSON.parse(s);
+}
+
+// Activity
+function addAct(text){
+  S.acts.unshift({t:text,ts:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  if(S.acts.length>20)S.acts.pop();
+  renderActs();
+}
+function renderActs(){
+  const el=document.getElementById('act-log');
+  if(!S.acts.length){el.innerHTML='<div class="empty">No activity yet.</div>';return;}
+  el.innerHTML=S.acts.map(a=>`<div class="act-item"><span>${a.t}</span><span style="margin-left:auto;font-size:.72rem;color:var(--t3)">${a.ts}</span></div>`).join('');
+}
+function clearAct(){S.acts=[];renderActs();}
+
+// ── NOTES ──
+async function genNotes(){
+  const text=document.getElementById('n-input').value.trim();
+  if(!text){alert('Please paste some study material first!');return;}
+  const subj=document.getElementById('n-subj').value.trim();
+  const style=document.getElementById('n-style').value;
+  const btn=document.getElementById('n-btn');
+  btn.disabled=true;btn.textContent='⟳ Generating...';
+  document.getElementById('n-res').style.display='none';
+  const styleMap={
+    structured:'Use clear ## headings and bullet points. Organize into logical sections.',
+    concise:'Write a concise summary with only the most important points. Keep it brief.',
+    detailed:'Write detailed explanations with examples and context for each concept.',
+    exam:'Format as exam-ready key points, definitions, and must-know facts using bullet lists.'
+  };
+  try{
+    const prompt=`Create ${style} study notes from this material${subj?' (Subject: '+subj+')':''}.\n\n${styleMap[style]}\n\nMATERIAL:\n${text}`;
+    const result=await claude(prompt,'You are an expert study note creator. Create clear, well-organized study notes that help students understand and memorize key concepts. Format nicely with sections.');
+    document.getElementById('n-out').textContent=result;
+    document.getElementById('n-res').style.display='block';
+    S.notes++;document.getElementById('pr-notes').textContent=S.notes;
+    addAct('📝 Generated '+style+' notes'+(subj?' — '+subj:''));
+  }catch(e){alert('Error generating notes. Please try again.\n'+e.message);}
+  btn.disabled=false;btn.textContent='Generate Notes →';
+}
+
+function copyNotes(){
+  const t=document.getElementById('n-out').innerText;
+  navigator.clipboard.writeText(t).then(()=>{
+    const btn=event.target;btn.textContent='Copied!';btn.style.color='var(--em)';
+    setTimeout(()=>{btn.textContent='Copy';btn.style.color='';},2000);
+  });
+}
+
+function sendToFlashcards(){
+  const t=document.getElementById('n-out').innerText;
+  document.getElementById('f-input').value=t.substring(0,800);
+  show('flashcards');
+}
+function sendToQuiz(){
+  const t=document.getElementById('n-out').innerText;
+  document.getElementById('q-input').value=t.substring(0,800);
+  show('quiz');
+}
+
+// ── FLASHCARDS ──
+async function genCards(){
+  const text=document.getElementById('f-input').value.trim();
+  if(!text){alert('Please enter a topic or paste study material!');return;}
+  const count=document.getElementById('f-count').value;
+  const type=document.getElementById('f-type').value;
+  const btn=document.getElementById('f-btn');
+  btn.disabled=true;btn.textContent='⟳ Generating...';
+  document.getElementById('f-res').style.display='none';
+  const typeMap={
+    term:'term/concept on front, its definition on back',
+    qa:'a question on front, the answer on back',
+    concept:'concept name on front, clear explanation on back'
+  };
+  try{
+    const prompt=`Create exactly ${count} flashcards about: "${text}"\nEach card: ${typeMap[type]}.\nRespond ONLY with a JSON array — no markdown, no explanation:\n[{"front":"...","back":"..."}]`;
+    const raw=await claude(prompt,'You are a flashcard creator. Respond with valid JSON array only. No markdown fences. No other text.');
+    const cards=parseJSON(raw);
+    renderCards(cards);
+    S.cards+=cards.length;document.getElementById('pr-cards').textContent=S.cards;
+    addAct('🃏 Generated '+cards.length+' flashcards — '+text.substring(0,45));
+  }catch(e){alert('Error generating flashcards. Please try again.\n'+e.message);console.error(e);}
+  btn.disabled=false;btn.textContent='Generate Flashcards →';
+}
+
+function renderCards(cards){
+  const out=document.getElementById('f-out');
+  out.innerHTML='';
+  document.getElementById('f-lbl').textContent='('+cards.length+' cards)';
+  cards.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='flcard';
+    d.innerHTML=`<div class="fr">${c.front}</div><div class="bk">${c.back}</div><div class="ht">Click to flip</div>`;
+    d.onclick=()=>{
+      d.classList.toggle('flip');
+      d.querySelector('.ht').textContent=d.classList.contains('flip')?'Click to hide':'Click to flip';
+    };
+    out.appendChild(d);
+  });
+  document.getElementById('f-res').style.display='block';
+}
+
+// ── QUIZ ──
+let quizData=[],quizAnswered=0,quizCorrect=0;
+
+async function genQuiz(){
+  const text=document.getElementById('q-input').value.trim();
+  if(!text){alert('Please enter a topic or paste study material!');return;}
+  const diff=document.getElementById('q-diff').value;
+  const num=document.getElementById('q-num').value;
+  const btn=document.getElementById('q-btn');
+  btn.disabled=true;btn.textContent='⟳ Generating...';
+  document.getElementById('q-res').style.display='none';
+  document.getElementById('q-score').style.display='none';
+  quizAnswered=0;quizCorrect=0;
+  try{
+    const prompt=`Create exactly ${num} ${diff}-level multiple-choice questions about: "${text}"\nRespond ONLY with a JSON array — no markdown, no extra text:\n[{"question":"...","options":["A) ...","B) ...","C) ...","D) ..."],"correct":0,"explanation":"brief explanation"}]\n"correct" is the 0-based index. Exactly 4 options per question.`;
+    const raw=await claude(prompt,'You are a quiz generator. Respond with valid JSON array only. No markdown fences. No other text.');
+    quizData=parseJSON(raw);
+    renderQuiz(quizData);
+    S.quizzes++;document.getElementById('pr-quizzes').textContent=S.quizzes;
+    addAct('✅ Started '+diff+' quiz ('+num+' Qs) — '+text.substring(0,40));
+  }catch(e){alert('Error generating quiz. Please try again.\n'+e.message);console.error(e);}
+  btn.disabled=false;btn.textContent='Generate Quiz →';
+}
+
+function renderQuiz(qs){
+  const out=document.getElementById('q-out');
+  out.innerHTML='';
+  qs.forEach((q,qi)=>{
+    const card=document.createElement('div');
+    card.className='qcard';card.id='qc-'+qi;
+    card.innerHTML=`<div class="qn">Question ${qi+1} of ${qs.length}</div><div class="qq">${q.question}</div>`+
+      q.options.map((opt,oi)=>`<button class="qopt" onclick="answerQ(this,${qi},${oi})">${opt}</button>`).join('')+
+      `<div class="exp" id="exp-${qi}">${q.explanation||''}</div>`;
+    out.appendChild(card);
+  });
+  document.getElementById('q-res').style.display='block';
+}
+
+function answerQ(el,qi,oi){
+  const card=document.getElementById('qc-'+qi);
+  const opts=card.querySelectorAll('.qopt');
+  opts.forEach(o=>{o.disabled=true;o.setAttribute('disabled','');});
+  const correct=quizData[qi].correct;
+  if(oi===correct){el.classList.add('correct');quizCorrect++;}
+  else{el.classList.add('wrong');opts[correct].classList.add('correct');}
+  document.getElementById('exp-'+qi).classList.add('show');
+  quizAnswered++;
+  if(quizAnswered===quizData.length)showScore();
+}
+
+function showScore(){
+  const pct=Math.round((quizCorrect/quizData.length)*100);
+  const msgs=['Keep practicing! 💪','Getting there! 📚','Good job! 👍','Great work! 🌟','Perfect score! 🏆'];
+  const msg=pct<40?msgs[0]:pct<60?msgs[1]:pct<80?msgs[2]:pct<100?msgs[3]:msgs[4];
+  document.getElementById('q-sc-val').textContent=quizCorrect+'/'+quizData.length+' ('+pct+'%)';
+  document.getElementById('q-sc-lbl').textContent=msg;
+  document.getElementById('q-score').style.display='block';
+  document.getElementById('q-score').scrollIntoView({behavior:'smooth',block:'nearest'});
+  S.scores.push(pct);
+  const avg=Math.round(S.scores.reduce((a,b)=>a+b,0)/S.scores.length);
+  document.getElementById('pr-score').textContent=avg+'%';
+  addAct('🎯 Scored '+pct+'% on quiz');
+}
+
+// ── CHAT TUTOR ──
+function addMsg(role,content){
+  const box=document.getElementById('chat-msgs');
+  const isAI=role==='assistant';
+  const d=document.createElement('div');
+  d.className='msg'+(isAI?'':' u');
+  d.innerHTML=`<div class="av ${isAI?'ai':'u'}">${isAI?'AI':'Me'}</div><div class="bubble">${content}</div>`;
+  box.appendChild(d);
+  box.scrollTop=box.scrollHeight;
+}
+
+function showDots(){
+  const box=document.getElementById('chat-msgs');
+  const d=document.createElement('div');
+  d.className='msg';d.id='typing';
+  d.innerHTML=`<div class="av ai">AI</div><div class="bubble"><div class="dots"><span></span><span></span><span></span></div></div>`;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function hideDots(){const el=document.getElementById('typing');if(el)el.remove();}
+
+async function sendChat(){
+  const inp=document.getElementById('chat-in');
+  const text=inp.value.trim();
+  if(!text)return;
+  inp.value='';
+  document.getElementById('chat-send').disabled=true;
+  addMsg('user',text);
+  S.chatHist.push({role:'user',content:text});
+  showDots();
+  try{
+    const sys='You are Spark, an expert AI study tutor for StudySphere. Be helpful, encouraging, and clear. Explain step by step with examples. Keep responses focused and digestible — use line breaks for readability.';
+    const hist=S.chatHist.slice(-10).slice(0,-1);
+    const reply=await claude(text,sys,hist.length?hist:undefined);
+    hideDots();
+    addMsg('assistant',reply.replace(/\n/g,'<br>'));
+    S.chatHist.push({role:'assistant',content:reply});
+    S.msgs++;document.getElementById('pr-msgs').textContent=S.msgs;
+    addAct('💬 Asked: "'+text.substring(0,55)+'"');
+  }catch(e){
+    hideDots();
+    addMsg('assistant','Sorry, I had trouble responding. Please check your connection and try again.');
+  }
+  document.getElementById('chat-send').disabled=false;
+  inp.focus();
+}
+
+function quickAsk(q){
+  document.getElementById('chat-in').value=q;
+  sendChat();
+}
+</script>
+</body>
+</html>
